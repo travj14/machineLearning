@@ -80,7 +80,8 @@ class Sticks:
         if winner != 0:
             return winner
 
-        return (state[self.opp][0] + state[self.opp][1] - state[self.me][0] - state[self.me][1]) / 10
+        # return (state[self.opp][0] + state[self.opp][1] - state[self.me][0] - state[self.me][1]) / 10
+        return 0
 
     def has_winner(self, state):
 
@@ -172,7 +173,7 @@ class Sticks:
 
     def make_move(self, state, printing=False):
         value = -1
-        loc = None
+        loc = []
 
         moves = self.succ(state, self.me)
         if random() > self.difficulty:
@@ -191,9 +192,11 @@ class Sticks:
 
                 if val == 1:
                     return move, val
-                if loc is None or val > value:
+                if not loc or val > value:
                     value = val
-                    loc = move
+                    loc = [move]
+                elif val == value:
+                    loc.append(move)
 
             elif move == "LR":
                 init = state[self.opp][1]
@@ -206,9 +209,11 @@ class Sticks:
 
                 if val == 1:
                     return move, val
-                if loc is None or val > value:
+                if not loc or val > value:
                     value = val
-                    loc = move
+                    loc = [move]
+                elif val == value:
+                    loc.append(move)
 
             elif move == "RL":
                 init = state[self.opp][0]
@@ -221,9 +226,11 @@ class Sticks:
 
                 if val == 1:
                     return move, val
-                if loc is None or val > value:
+                if not loc or val > value:
                     value = val
-                    loc = move
+                    loc = [move]
+                elif val == value:
+                    loc.append(move)
 
             elif move == "RR":
                 init = state[self.opp][1]
@@ -236,9 +243,11 @@ class Sticks:
 
                 if val == 1:
                     return move, val
-                if loc is None or val > value:
+                if not loc or val > value:
                     value = val
-                    loc = move
+                    loc = [move]
+                elif val == value:
+                    loc.append(move)
             elif move == "S":
 
                 l = state[self.me][0]
@@ -255,11 +264,13 @@ class Sticks:
 
                 if val == 1:
                     return move, val
-                if loc is None or val > value:
+                if not loc or val > value:
                     value = val
-                    loc = move
+                    loc = [move]
+                elif val == value:
+                    loc.append(move)
 
-        return loc, value
+        return choice(loc), value
 
 
 def bot_battle(printing=True, depth1=5, depth2=5, diff1=1.0, diff2=1.0):  # computer is the top or 0
@@ -344,7 +355,7 @@ def play_bot(difficulty=1.0):
     ai.difficulty = difficulty
 
     board = [[1, 1], [1, 1]]
-    turn = 0
+    turn = randint(0, 1)
     ai.set_piece(0)
 
     while ai.has_winner(board) == 0:
@@ -493,4 +504,4 @@ def play_csv():
 
 if __name__ == "__main__":
 
-    play_csv()
+    play_bot()
